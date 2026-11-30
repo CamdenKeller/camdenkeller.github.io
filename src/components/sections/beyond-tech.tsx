@@ -8,16 +8,16 @@ import MachuPicchu from '/public/images/beyond_tech/machu_picchu.jpg';
 import Lifeguarding from '/public/images/beyond_tech/lifeguarding.jpg';
 import Guitar from '/public/images/beyond_tech/guitar.jpg';
 import FamilyBand from '/public/images/beyond_tech/family_band.jpg';
+import Trebuchet from '/public/images/beyond_tech/trebuchet.jpg';
 
 import SectionHeader from '@/components/data-display/section-header';
 import Container from '@/components/layout/container';
 import Typography from '@/components/general/typography';
 import Link from '@/components/navigation/link';
-import Tag from '@/components/data-display/tag';
-import { MdShuffle } from 'react-icons/md';
 
 const images = [
   { src: Guitar, alt: 'Guitar' },
+  { src: Trebuchet, alt: 'Trebuchet' },
   { src: BviGreenhouse, alt: 'BVI Greenhouse Project' },
   { src: Lifeguarding, alt: 'Lifeguarding' },
   { src: MachuPicchu, alt: 'Machu Picchu' },
@@ -25,6 +25,11 @@ const images = [
 ];
 
 const timelineData = [
+  {
+    year: '2026',
+    title: 'Engineer',
+    description: 'Brought medieval siege engineering to life by building a trebuchet to hurl flaming pumpkins through the air',
+  },
   {
     year: '2025',
     title: 'Athlete',
@@ -54,24 +59,25 @@ const timelineData = [
 
 const whatShapesMe = [
   {
-    tag: { label: 'Caregiver', className: 'bg-blue-100 text-blue-800' },
-    text: 
-      "supporting my neurodivergent brother's growth",
+    label: 'Caregiver',
+    dotClassName: 'bg-blue-500',
+    text: "Supporting my neurodivergent brother's growth",
   },
   {
-    tag: { label: 'World Traveler', className: 'bg-green-100 text-green-800' },
-    text: 'visited 77 countries across all 7 continents',
+    label: 'World Traveler',
+    dotClassName: 'bg-emerald-500',
+    text: 'Visited 77 countries across all 7 continents',
   },
   {
-    tag: { label: 'Wave Chaser', className: 'bg-cyan-100 text-cyan-800' },
-    text: 'swimmer, surfer, lifeguard, and water polo player',
+    label: 'Wave Chaser',
+    dotClassName: 'bg-cyan-500',
+    text: 'Swimmer, surfer, lifeguard, water polo player',
   },
 ];
 
 const AboutMeSection = () => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [showAll, setShowAll] = useState(false);
-  const [currentShapeIndex, setCurrentShapeIndex] = useState(0);
 
   const renderText = (text: string) => {
     if (text.includes("Surf's Down")) {
@@ -159,82 +165,30 @@ const AboutMeSection = () => {
           
         </div>
 
-        {/* Right: What Shapes Me (single card) + Timeline */}
+        {/* Right: What Shapes Me + Timeline */}
         <div className="flex max-w-xl flex-col gap-4 md:w-1/2">
-          {/* What Shapes Me (Stacked Cards Carousel) */}
-          <div className="w-full flex flex-col gap-4">
+          {/* What Shapes Me */}
+          <div className="w-full flex flex-col gap-3">
             <Typography variant="h3" className="mb-1">What Shapes Me</Typography>
-            
-            {/* Stacked Cards Container */}
-            <div className="relative h-32 flex items-center justify-center perspective-1000">
-              {whatShapesMe.map((item, index) => {
-                const isActive = index === currentShapeIndex;
-                const isNext = index === (currentShapeIndex + 1) % whatShapesMe.length;
-                const isPrev = index === (currentShapeIndex - 1 + whatShapesMe.length) % whatShapesMe.length;
-                
-                let transform = '';
-                let opacity = 0;
-                let zIndex = 0;
-                
-                if (isActive) {
-                  transform = 'translateY(0) scale(1) rotateY(0deg)';
-                  opacity = 1;
-                  zIndex = 30;
-                } else if (isNext) {
-                  transform = 'translateY(20px) scale(0.9) rotateY(15deg)';
-                  opacity = 0.7;
-                  zIndex = 20;
-                } else if (isPrev) {
-                  transform = 'translateY(-20px) scale(0.9) rotateY(-15deg)';
-                  opacity = 0.7;
-                  zIndex = 20;
-                } else {
-                  transform = 'translateY(40px) scale(0.8) rotateY(30deg)';
-                  opacity = 0.3;
-                  zIndex = 10;
-                }
-                
-                return (
-                  <div
-                    key={index}
-                    className="absolute w-full max-w-lg cursor-pointer"
-                    style={{
-                      transform,
-                      opacity,
-                      zIndex,
-                      transition: 'all 0.5s cubic-bezier(0.4, 0, 0.2, 1)'
-                    }}
-                    onClick={() => setCurrentShapeIndex(index)}
-                  >
-                    <div className="bg-gray-50 dark:bg-gray-100 rounded-xl shadow-md dark:shadow-2xl p-4 transform-gpu hover:shadow-lg transition-all duration-300">
-                      <div className="flex items-center gap-3">
-                        <Tag label={item.tag.label} className={item.tag.className} />
-                        <Typography className="text-sm text-gray-700 dark:text-white">
-                          {item.text}
-                        </Typography>
-                      </div>
-                    </div>
+
+            <div className="rounded-xl bg-gray-50 dark:bg-gray-100 shadow-md dark:shadow-2xl divide-y divide-gray-200/60">
+              {whatShapesMe.map((item) => (
+                <div
+                  key={item.label}
+                  className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 px-5 py-3"
+                >
+                  <div className="flex items-center gap-2.5 sm:w-36 md:w-40 shrink-0">
+                    <span className={`h-2 w-2 rounded-full shrink-0 ${item.dotClassName}`} />
+                    <Typography className="text-base md:text-[17px] font-bold text-gray-900 dark:text-white">
+                      {item.label}
+                    </Typography>
                   </div>
-                );
-              })}
-
-              {/* Shuffle Button */}
-              <button
-                onClick={() => {
-                  let newIndex;
-                  do {
-                    newIndex = Math.floor(Math.random() * whatShapesMe.length);
-                  } while (newIndex === currentShapeIndex && whatShapesMe.length > 1);
-                  setCurrentShapeIndex(newIndex);
-                }}
-                className="absolute right-[-10px] top-1/2 -translate-y-1/2 group w-8 h-8 bg-gray-300 hover:bg-gray-400 rounded-full flex items-center justify-center shadow-md hover:shadow-lg transition-all duration-200 hover:scale-110 z-40"
-              >
-                <MdShuffle size={18} className="text-gray-800" />
-              </button>
+                  <Typography className="text-base text-gray-600 dark:text-white leading-snug">
+                    {item.text}
+                  </Typography>
+                </div>
+              ))}
             </div>
-
-            {/* Indicator Dots */}
-            {/* Removed indicator dots as requested */}
           </div>
           {/* Timeline */}
           <Typography variant="h3" className="mt-4 mb-1">Personal Milestones</Typography>

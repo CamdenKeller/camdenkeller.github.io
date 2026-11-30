@@ -40,8 +40,7 @@ const TitleSection = () => {
             </Typography>
             <div className="h-1 w-16 bg-gradient-to-r from-blue-800 to-blue-300 rounded-full"></div>
             <Typography>
-              Incoming junior at Cornell University, pursuing an accelerated path to earn both a B.A. in Computer Science and Cognitive Science 
-              and an M.Eng. by May 2028. This combination shapes how I approach engineering: I care not only about technical excellence, but 
+              Student at Cornell University pursuing a B.A. in Computer Science and Cognitive Science. This combination shapes how I approach engineering: I care not only about technical excellence, but 
               also about building products that are intuitive and genuinely useful for the people who rely on them.
             </Typography>
           </div>

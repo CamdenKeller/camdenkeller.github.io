@@ -217,8 +217,8 @@ export const EXPERIENCES: ExperienceDetails[] = [
     logoAlt: "Lockheed Martin logo",
     secondaryLogo: LogoGeneralDynamics,
     secondaryLogoAlt: "General Dynamics logo",
-    company: "Lockheed Martin & General Dynamics",
-    position: "Software Engineer Intern",
+    company: "Lockheed Martin (via General Dynamics)",
+    position: "Software Engineer Intern – C2BMC Missile Defense",
     startDate: new Date(2026, 5),
     endDate: new Date(2026, 7),
     logoUrl: "https://www.lockheedmartin.com/en-us/index.html",
@@ -226,8 +226,7 @@ export const EXPERIENCES: ExperienceDetails[] = [
     summary: [
       "Eliminated processing errors across 30,000+ messages via multithreaded dynamic track scheduling",
       "Developed dependency-free custom XML parser classifying 500+ defense designs with 98% accuracy",
-      "Architected logging infrastructure, increasing log coverage by 40% and accelerating root cause analysis"
-
+      "Architected logging infrastructure, increasing log coverage by 40% and accelerating root cause analysis",
     ],
   },
   {
@@ -236,9 +235,9 @@ export const EXPERIENCES: ExperienceDetails[] = [
     company: "CMSX",
     position: "Software Engineer",
     startDate: new Date(2025, 8),
-    currentlyWorkHere: true,
+    endDate: new Date(2026, 4),
     summary: [
-      "Maintain Cornell’s course management system: 8,000+ students, 100+ courses, 100,000+ line codebase",
+      "Maintained Cornell’s [course management system](https://www.cs.cornell.edu/projects/cms/cmsx/): 8,000+ students, 100+ courses, 100K+ lines of code",
       "Revived dormant PeopleSoft Enrollment Sync project, developing JUnit and Selenium test suites",
       "Resolved authorization vulnerabilities, late-submission inconsistencies, and input validation issues",
     ],
@@ -262,11 +261,11 @@ export const EXPERIENCES: ExperienceDetails[] = [
     logo: LogoGreenClub,
     logoAlt: "GreenClub logo",
     company: "Cornell GreenClub",
-    position: "Technical Lead ([pathOS](https://www.pathos.earth/))",
+    position: "Technical Lead (pathOS)",
     startDate: new Date(2025, 1),
-    currentlyWorkHere: true,
+    endDate: new Date(2026, 4),
     summary: [
-      "Lead full-stack development of route optimization platform reducing 10+ tons of CO2 emissions annually",
+      "Led development of [route optimization platform](http://www.pathos.earth) projected to reduce 10+ tons of CO2 emissions annually",
       "Built physics-informed machine learning model to predict fuel consumption with less than 4% error",
       "Reduced AWS costs by 90% via Wake-on-Demand, using EC2 hibernation, Lambda, and EventBridge",
     ],
