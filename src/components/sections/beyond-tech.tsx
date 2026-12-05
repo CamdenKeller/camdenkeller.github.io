@@ -33,7 +33,7 @@ const timelineData = [
   {
     year: '2025',
     title: 'Athlete',
-    description: "Led the Cornell Men's Club Water Polo team as Captain and was named NY State MVP",
+    description: "Led the Cornell Men's Club Water Polo team as Captain and received NY State MVP for the previous season",
   },
   {
     year: '2024',
