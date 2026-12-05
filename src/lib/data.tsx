@@ -280,7 +280,7 @@ export const EXPERIENCES: ExperienceDetails[] = [
     endDate: new Date(2024, 7),
     summary: [
       "Ensured beach safety and responded to emergencies as part of a team serving 3,000+ beachgoers daily",
-      "Mentored 18 junior lifeguards in ocean rescue skills, teamwork, and early leadership development",
+      "Mentored 18 junior lifeguards in ocean rescue skills, teamwork, and leadership development",
     ],
     url: "https://www.sealbeachca.gov/Departments/Marine-Safety-Lifeguards",
   },
